@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forest Fire Detection Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/jpg" href="icon.jpg" />
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>🌲 Forest Fire Detection Dashboard</h1>
+      <p>Live sensor monitoring and AI-based fire risk prediction</p>
+    </header>
+
+    <section class="sensor-readings">
+      <h2>Environmental Data</h2>
+      <div class="input-group">
+        <label for="temperature">Temperature (°C)</label>
+        <input type="number" id="temperature" disabled />
+      </div>
+      <div class="input-group">
+        <label for="humidity">Humidity (%)</label>
+        <input type="number" id="humidity" disabled />
+      </div>
+    </section>
+
+    <section class="flame-section">
+      <h2>🔥 Flame Sensor Status</h2>
+      <ul id="flameStatus" class="sensor-list"></ul>
+    </section>
+
+    <section class="smoke-section">
+      <h2>💨 Smoke Sensor Values</h2>
+      <ul id="smokeStatus" class="sensor-list"></ul>
+    </section>
+
+    <section class="result-section">
+      <h2>AI Prediction</h2>
+      <div id="result" class="result-box">Waiting for sensor data...</div>
+
+      <div class="controls">
+        <button id="btnCharts" class="btn">📈 Real-time Charts</button>
+        <button id="btnExport" class="btn">📁 Export Logs (CSV)</button>
+        <button id="btnDarkMode" class="btn">🌙 Dark Mode</button>
+        <button id="btnInstructions" class="btn">📝 Instructions</button>
+        <button id="btnDevDetails" class="btn">👨‍💻 Developer Info</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Forest Fire AI System</p>
+    </footer>
+  </main>
+
+  <div id="modalInstructions" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeInstructions">&times;</span>
+      <h2>Usage Instructions</h2>
+      <p>Welcome to the Forest Fire Detection Dashboard! Here's how to use it:</p>
+      <ul>
+        <li>The dashboard updates sensor data every 5 seconds automatically.</li>
+        <li>Temperature and humidity values are displayed but cannot be edited.</li>
+        <li>Flame and smoke sensor statuses update live to indicate fire risk.</li>
+        <li>The AI prediction box shows current fire risk status.</li>
+        <li>Use "Real-time Charts" for visual trends (coming soon!).</li>
+        <li>Export sensor logs anytime as CSV files.</li>
+        <li>Toggle Dark Mode for easier viewing in low light.</li>
+      </ul>
+      <p>Stay safe and monitor carefully!</p>
+    </div>
+  </div>
+
+  <div id="modalDevDetails" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeDevDetails">&times;</span>
+      <h2>Developer Team</h2>
+      <div class="developer-list">
+
+        <div class="developer-card">
+          <img src="dev-1.jpg" alt="Dev 1 Photo" class="developer-photo" />
+          <div class="developer-info">
+            <p><strong>Name:</strong> XX</p>
+            <p><strong>Email:</strong> xx@gmail.com</p>
+            <p><strong>Phone:</strong> +91 0000000000</p>
+          </div>
+        </div>
+
+        <div class="developer-card">
+          <img src="dev-2.jpg" alt="Dev 2 Photo" class="developer-photo" />
+          <div class="developer-info">
+            <p><strong>Name:</strong> XX</p>
+            <p><strong>Email:</strong> xx@gmail.com</p>
+            <p><strong>Phone:</strong> +91 0000000000</p>
+          </div>
+        </div>
+
+        <div class="developer-card">
+          <img src="dev-3.jpg" alt="Dev 3 Photo" class="developer-photo" />
+          <div class="developer-info">
+            <p><strong>Name:</strong> XX</p>
+            <p><strong>Email:</strong> xx@gmail.com</p>
+            <p><strong>Phone:</strong> +91 0000000000</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+<script>
+  const modalInstructions = document.getElementById('modalInstructions');
+  const modalDevDetails = document.getElementById('modalDevDetails');
+
+  const btnInstructions = document.getElementById('btnInstructions');
+  const btnDevDetails = document.getElementById('btnDevDetails');
+
+  const closeInstructions = document.getElementById('closeInstructions');
+  const closeDevDetails = document.getElementById('closeDevDetails');
+
+  window.addEventListener('load', () => {
+    modalDevDetails.style.display = 'block';
+  });
+
+  closeDevDetails.addEventListener('click', () => {
+    modalDevDetails.style.display = 'none';
+    modalInstructions.style.display = 'block';
+  });
+
+  btnInstructions.addEventListener('click', () => {
+    modalInstructions.style.display = 'block';
+  });
+
+  btnDevDetails.addEventListener('click', () => {
+    modalDevDetails.style.display = 'block';
+  });
+
+  closeInstructions.addEventListener('click', () => {
+    modalInstructions.style.display = 'none';
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modalInstructions) {
+      modalInstructions.style.display = 'none';
+    }
+    if (e.target === modalDevDetails) {
+      modalDevDetails.style.display = 'none';
+      modalInstructions.style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>
